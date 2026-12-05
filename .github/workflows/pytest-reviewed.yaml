@@ -1,10 +1,7 @@
-name: Reviewed PyTest
+name: Compiled PyTest
 
 on:
   workflow_call:
-    secrets:
-      ETHERSCAN_TOKEN:
-        required: false
 
 permissions:
   contents: read
@@ -16,20 +13,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ski-kvm-public-pr, macos-latest, windows-latest ]
+        os: ${{ fromJSON(github.event_name == 'push' && '["ski-kvm-public-tests"]' || '["ski-kvm-public-tests", "macos-latest", "windows-latest"]') }}
         pyversion: [ "3.10", "3.11", "3.12", "3.13" ]
-        include:
-        - os: ski-kvm-public-pr
-          path: ~/.cache/pip
-        - os: macos-latest
-          path: ~/Library/Caches/pip
-        - os: windows-latest
-          path: ~\AppData\Local\pip\Cache
     steps:
       - name: Check out repository code
         uses: actions/checkout@v6
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
+
+      - name: Verify the exact event revision
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
 
       - name: Setup Python (faster than using Python container)
         uses: actions/setup-python@v6
@@ -41,7 +36,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ${{ github.workspace }}/.poetry
-          key: poetry-${{ runner.os }}-${{ matrix.pyversion }}${{ matrix.os == 'ski-kvm-public-pr' && '-k3s-0' || '-0' }}
+          key: poetry-${{ runner.os }}-${{ matrix.pyversion }}${{ matrix.os == 'ski-kvm-public-tests' && '-k3s-0' || '-0' }}
 
       - name: Add cached Poetry to PATH
         if: steps.cached-poetry.outputs.cache-hit == 'true'
@@ -81,7 +76,6 @@ jobs:
         shell: bash
         env:
           PYTEST_NETWORK: mainnet
-          ETHERSCAN_TOKEN: ${{ secrets.ETHERSCAN_TOKEN  }}
         run: |
           PYTHON="$(poetry env info --executable)"
           unset PYTHONPATH

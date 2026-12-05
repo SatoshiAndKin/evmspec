@@ -25,9 +25,7 @@ jobs:
         CI_IGNORE_PATHS: "[]"
       run: python3 .github/scripts/ci_changes.py
   test:
-    uses: SatoshiAndKin/evmspec/.github/workflows/pytest-reviewed.yaml@ed7c625d9c0113fbff6f0f3e66ea71d79d9fd809
-    secrets:
-      ETHERSCAN_TOKEN: "${{ secrets.ETHERSCAN_TOKEN }}"
+    uses: ./.github/workflows/pytest-reviewed.yaml
     needs:
     - ci_changes
     if: "${{ needs.ci_changes.outputs.run_validation == 'true' }}"
@@ -52,6 +50,9 @@ jobs:
         python3 -m unittest discover -s .github/scripts -p test_ci_contract.py
         python3 .github/scripts/ci_gate.py
 'on':
+  push:
+    branches: ['**']
+    paths: ['**']
   pull_request:
     paths: ["**"]
     branches:
