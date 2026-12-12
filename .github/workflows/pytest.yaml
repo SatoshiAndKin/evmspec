@@ -51,7 +51,9 @@ jobs:
         python3 .github/scripts/ci_gate.py
 'on':
   push:
-    branches: ['**']
+    branches:
+      - "**"
+      - "!master"
     paths: ['**']
   pull_request:
     paths: ["**"]
