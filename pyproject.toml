@@ -11,12 +11,12 @@ requires = [
     "mypy[mypyc] @ git+https://github.com/SatoshiAndKin/mypy.git@18a37e099bba69872e38adaee3319c125c97048e",
     "types-cachetools",
     "tomli>=2.0.0; python_version < '3.11'",
-    "cchecksum @ git+https://github.com/SatoshiAndKin/cchecksum.git@fff7e1fe87f4679ec96de1cebb1cdd8f5e94be44",
+    "cchecksum @ git+https://github.com/SatoshiAndKin/cchecksum.git@677d529145ed4429d7b4d9b753c268ad4029c0f1",
     "dictstruct==0.0.9; sys_platform != 'win32' or platform_machine != 'x86'",
     "eth-hash>=0.7.0,<1",
     "eth-typing==5.2.1",
     "ez-a-sync==0.33.10",
-    "faster-hexbytes==1.3.5",
+    "faster-hexbytes==1.3.10",
 ]
 build-backend = "setuptools.build_meta"
 
