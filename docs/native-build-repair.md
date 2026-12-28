@@ -1,11 +1,11 @@
 # Reproducible native build dependencies
 
-Retain the optional transaction `blockTimestamp` schema repair from
-`f0df0d9d8e4e7a7000580054ce2c0b6b6193a14c` and replace the unavailable
-`cchecksum==0.3.9` build dependency with the immutable owned-buffer repair
-`fff7e1fe87f4679ec96de1cebb1cdd8f5e94be44`. Use mypyc 2.5.0. It includes the bytes ownership repair from the earlier
-compiler fork.
-Two obsolete typing suppressions are removed; decoding behavior is unchanged.
+The current native build uses cchecksum 0.6.0, faster-hexbytes 1.3.10 and
+mypyc 2.5.0. The checksum release retains ownership of the normalized bytes.
+The compiler includes the byte concatenation repair. The fork retains the
+optional transaction `blockTimestamp` schema from `f0df0d9d8e4e7a7000580054ce2c0b6b6193a14c`.
+
+The initial build repair used the following validation results.
 
 Clean isolated macOS ARM64 and Linux ARM64 Python 3.12 wheel builds succeed. Tests installed
 that wheel outside the source tree with the safe checksum revision under
