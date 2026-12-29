@@ -48,9 +48,10 @@ def poetry_dependencies_to_install_requires(poetry_deps):
         if name.lower() == "python":
             continue
 
-        pep508_str = poetry_dep_to_pep508_string(name, spec)
-        if pep508_str:
-            install_requires.append(pep508_str)
+        for entry in spec if isinstance(spec, list) else [spec]:
+            pep508_str = poetry_dep_to_pep508_string(name, entry)
+            if pep508_str:
+                install_requires.append(pep508_str)
 
     return install_requires
 
@@ -100,7 +101,10 @@ def poetry_dep_to_pep508_string(package_name, spec):
         # Build final requirement:
         #   pkg[extras]>1.0 ; (python_version >= '3.7' and <some_other_marker>)
         # If there's no combined_markers, we omit the semicolon part entirely.
-        requirement = pkg_with_extras + format_version_part(version_part)
+        if "git" in spec:
+            requirement = f"{pkg_with_extras} @ git+{spec['git']}@{spec['rev']}"
+        else:
+            requirement = pkg_with_extras + format_version_part(version_part)
         if combined_markers:
             requirement += f" ; {combined_markers}"
 
@@ -185,7 +189,7 @@ setup(
     long_description=long_description,
     long_description_content_type="text/markdown",
     version=poetry_config["version"],
-    python_requires=">=3.10,<3.14",
+    python_requires=">=3.10,<3.16",
     author="BobTheBuidler",
     author_email="bobthebuidlerdefi@gmail.com",
     packages=find_packages(),
@@ -201,6 +205,8 @@ setup(
         "Programming Language :: Python :: 3.11",
         "Programming Language :: Python :: 3.12",
         "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
         "Programming Language :: Python :: Implementation :: CPython",
         "Operating System :: OS Independent",
         "Topic :: Software Development :: Libraries",
