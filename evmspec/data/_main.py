@@ -477,7 +477,7 @@ class TransactionHash(HexBytes32):
         StructType = TypeVar("StructType", bound=Struct)
         ReceiptDataType = type[Raw] | type[StructType]
 
-        @a_sync("async")  # type: ignore [arg-type]
+        @a_sync("async")  # type: ignore [arg-type, unused-ignore]
         async def get_receipt(
             self,
             decode_to: ReceiptDataType,
