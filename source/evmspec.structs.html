@@ -1923,6 +1923,12 @@ Example: bytes.fromhex(‘B9 01EF’) -&gt; b’\xb9\x01\xef’.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="evmspec.structs.log.Data.__new__">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">__new__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cls</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">val</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#evmspec.structs.log.Data.__new__" title="Link to this definition"></a></dt>
+<dd><p>Create and return a new HexBytes from <code class="docutils literal notranslate"><span class="pre">val</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="evmspec.structs.log.Data.maketrans">
 <span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">maketrans</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="headerlink" href="#evmspec.structs.log.Data.maketrans" title="Link to this definition"></a></dt>
 <dd><p>Return a translation table usable for the bytes or bytearray translate method.</p>
@@ -2315,6 +2321,12 @@ uppercase characters, all remaining cased characters have lowercase.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="evmspec.structs.log.Data.to_0x_hex">
+<span class="sig-name descname"><span class="pre">to_0x_hex</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#evmspec.structs.log.Data.to_0x_hex" title="Link to this definition"></a></dt>
+<dd><p>Convert the bytes to a 0x-prefixed hex string</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="evmspec.structs.log.Data.translate">
 <span class="sig-name descname"><span class="pre">translate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">table</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">delete</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">b''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#evmspec.structs.log.Data.translate" title="Link to this definition"></a></dt>
 <dd><p>Return a copy with each character mapped by the given translation table.</p>
@@ -2341,11 +2353,6 @@ translation table.</p>
 <dd><p>Pad a numeric string with zeros on the left, to fill a field of the given width.</p>
 <p>The original string is never truncated.</p>
 </dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="evmspec.structs.log.Data.__new__">
-<span class="sig-name descname"><span class="pre">__new__</span></span><a class="headerlink" href="#evmspec.structs.log.Data.__new__" title="Link to this definition"></a></dt>
-<dd></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="evmspec.structs.log.Data.as_address">
@@ -2423,11 +2430,6 @@ translation table.</p>
 </pre></div>
 </div>
 </dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="evmspec.structs.log.Data.to_0x_hex">
-<span class="sig-name descname"><span class="pre">to_0x_hex</span></span><a class="headerlink" href="#evmspec.structs.log.Data.to_0x_hex" title="Link to this definition"></a></dt>
-<dd></dd></dl>
 
 </dd></dl>
 
@@ -3089,7 +3091,8 @@ Example: bytes.fromhex(‘B9 01EF’) -&gt; b’\xb9\x01\xef’.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="evmspec.structs.log.Topic.__new__">
 <span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">__new__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cls</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#evmspec.structs.log.Topic.__new__" title="Link to this definition"></a></dt>
-<dd><dl class="field-list simple">
+<dd><p>Create and return a new HexBytes from <code class="docutils literal notranslate"><span class="pre">val</span></code>.</p>
+<dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>cls</strong> (<a class="reference internal" href="evmspec.html#evmspec.FullTransactionReceipt.type" title="evmspec.FullTransactionReceipt.type"><em>type</em></a><em>[</em><em>__T</em><em>]</em>)</p></li>
@@ -3488,6 +3491,12 @@ to lowercase ASCII and vice versa.</p>
 <span class="sig-name descname"><span class="pre">title</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">copy</span> <span class="pre">of</span> <span class="pre">B</span></span></span><a class="headerlink" href="#evmspec.structs.log.Topic.title" title="Link to this definition"></a></dt>
 <dd><p>Return a titlecased version of B, i.e. ASCII words start with
 uppercase characters, all remaining cased characters have lowercase.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="evmspec.structs.log.Topic.to_0x_hex">
+<span class="sig-name descname"><span class="pre">to_0x_hex</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#evmspec.structs.log.Topic.to_0x_hex" title="Link to this definition"></a></dt>
+<dd><p>Convert the bytes to a 0x-prefixed hex string</p>
 </dd></dl>
 
 <dl class="py method">
@@ -3891,11 +3900,6 @@ translation table.</p>
 </pre></div>
 </div>
 </dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="evmspec.structs.log.Topic.to_0x_hex">
-<span class="sig-name descname"><span class="pre">to_0x_hex</span></span><a class="headerlink" href="#evmspec.structs.log.Topic.to_0x_hex" title="Link to this definition"></a></dt>
-<dd></dd></dl>
 
 </dd></dl>
 
