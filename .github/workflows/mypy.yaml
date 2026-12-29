@@ -24,6 +24,11 @@ jobs:
       run: python3 .github/scripts/ci_changes.py
   mypy:
     runs-on: "${{ matrix.os }}"
+    # pip clones nested ez-a-sync submodules under a long temporary path.
+    env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.longpaths
+      GIT_CONFIG_VALUE_0: "true"
     strategy:
       fail-fast: false
       matrix:
