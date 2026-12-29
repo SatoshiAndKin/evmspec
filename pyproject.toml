@@ -8,10 +8,10 @@ authors = ["BobTheBuidler <bobthebuidlerdefi@gmail.com>"]
 requires = [
     "setuptools",
     "wheel",
-    "mypy[mypyc] @ git+https://github.com/SatoshiAndKin/mypy.git@18a37e099bba69872e38adaee3319c125c97048e",
+    "mypy[mypyc]==2.5.0",
     "types-cachetools",
     "tomli>=2.0.0; python_version < '3.11'",
-    "cchecksum @ git+https://github.com/SatoshiAndKin/cchecksum.git@677d529145ed4429d7b4d9b753c268ad4029c0f1",
+    "cchecksum @ git+https://github.com/SatoshiAndKin/cchecksum.git@db250015a3592de0fb709cc1d8089b21cd9afb6b",
     "dictstruct==0.0.9; sys_platform != 'win32' or platform_machine != 'x86'",
     "eth-hash>=0.7.0,<1",
     "eth-typing==5.2.1",
@@ -41,7 +41,7 @@ safe-pysha3 = ">=1.0.0"
 [tool.poetry.group.dev.dependencies]
 sphinx = ">=7,<10"
 sphinx-rtd-theme = "3.1.0"
-mypy = "==2.1.0"
+mypy = "==2.5.0"
 types-cachetools = "*"
 pytest = "*"
 # we keep this here for sphinx crosslinking
