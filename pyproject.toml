@@ -18,7 +18,7 @@ requires = [
     "eth-hash>=0.7.0,<1",
     "eth-typing==5.2.1",
     "ez-a-sync==0.33.10; python_version < '3.14'",
-    "ez-a-sync @ git+https://github.com/SatoshiAndKin/ez-a-sync.git@77adafc9bee601a9fd6a63782465c62a6af97f2a ; python_version >= '3.14'",
+    "ez-a-sync @ git+https://github.com/SatoshiAndKin/ez-a-sync.git@3bafd06937cce7e1150ad41baebbee7b6a9400ef ; python_version >= '3.14'",
     "faster-hexbytes==1.3.10",
 ]
 build-backend = "setuptools.build_meta"
